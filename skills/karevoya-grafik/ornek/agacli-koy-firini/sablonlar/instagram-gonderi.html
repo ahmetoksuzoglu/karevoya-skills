@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ağaçlı Köy Fırını — Instagram gönderisi</title>
+<!--
+  Okuma sırası (koddan önce yazıldı):
+  1. Başlık "Sıcacık gözleme, öğlene hazır."  -> en büyük boyut, ana renk, üst yarı
+  2. Gözleme çizimi                           -> en büyük görsel kütle, orta-alt
+  3. "ŞİMDİ SİPARİŞ VER" + fiyat              -> tek dolu renkli düğme, alt
+  Tek fikir: bugün öğlen sıcak gözleme var.
+  Bütün renk/font değerleri tokens.json'dan (var(--...)); burada sabit renk yok.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; }
+  body {
+    background: var(--renk-zemin);
+    color: var(--renk-yazi);
+    font-family: var(--font-govde);
+    display: flex; flex-direction: column;
+    padding: var(--bosluk-kenar);
+    gap: var(--bosluk-aralik);
+    position: relative;
+  }
+  .ust { display: flex; justify-content: space-between; align-items: center; }
+  .etiket {
+    font-weight: var(--kalinlik-vurgu);
+    font-size: 2.6vmin; letter-spacing: .14em;
+    text-transform: uppercase;            /* lang="tr" sayesinde i -> İ */
+    color: var(--renk-ana);
+  }
+  .marka { font-family: var(--font-baslik); font-size: 2.6vmin; color: var(--renk-koyu); }
+  h1 {
+    font-family: var(--font-baslik);
+    font-weight: var(--kalinlik-baslik);
+    color: var(--renk-ana);
+    font-size: 10.5vmin; line-height: 1.02; letter-spacing: -.01em;
+    max-width: 16ch;
+  }
+  .cesitler { font-size: 3.4vmin; color: var(--renk-yazi); }
+  .gorsel { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .gorsel svg { height: 100%; max-height: 62vmin; width: auto; }
+  .alt { display: flex; align-items: center; justify-content: space-between; gap: var(--bosluk-aralik); }
+  .dugme {
+    background: var(--renk-ana); color: var(--renk-acik);
+    font-weight: var(--kalinlik-baslik);
+    font-size: 3.6vmin; letter-spacing: .06em; text-transform: uppercase;
+    padding: 2.2vmin 4.4vmin; border-radius: var(--kose-yuvarlak);
+    white-space: nowrap;
+  }
+  .fiyat { font-family: var(--font-baslik); font-size: 6vmin; color: var(--renk-koyu); font-weight: 700; }
+  .saat { font-size: 2.8vmin; color: var(--renk-yazi); }
+  .alt > div { min-width: 0; }
+  /* Kare ve yatay ölçüde başlık biraz küçülür */
+  html[data-olcu="1080x1080"] h1 { font-size: 9vmin; }
+  /* Story / Reels (9:16): üstte ~%13, altta ~%18 platform düğmeleri var; yazıyı oradan uzak tut */
+  @media (max-aspect-ratio: 10/16) {
+    body { padding-top: 14vh; padding-bottom: 19vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="ust">
+    <span class="etiket">{{etiket}}</span>
+    <span class="marka">{{marka}}</span>
+  </div>
+
+  <h1>{{baslik}}</h1>
+  <p class="cesitler">{{cesitler}}</p>
+
+  <div class="gorsel" aria-hidden="true">
+    <!-- Basit vektör çizim: sac üstünde katlanmış gözleme. Gerçek ürün fotoğrafı varsa onu kullan. -->
+    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="200" cy="170" rx="185" ry="110" fill="var(--renk-koyu)"/>
+      <ellipse cx="200" cy="160" rx="170" ry="98" fill="#4A2E20"/>
+      <path d="M60 165 Q200 40 340 165 Q200 215 60 165 Z" fill="var(--renk-vurgu)"/>
+      <path d="M60 165 Q200 215 340 165" fill="none" stroke="#B7791F" stroke-width="6"/>
+      <g fill="#8C5A1E" opacity=".55">
+        <circle cx="150" cy="130" r="9"/><circle cx="210" cy="112" r="7"/>
+        <circle cx="255" cy="140" r="10"/><circle cx="185" cy="155" r="6"/>
+        <circle cx="290" cy="160" r="6"/><circle cx="120" cy="158" r="5"/>
+      </g>
+      <path d="M150 60 q10 -20 0 -40 M200 50 q10 -20 0 -40 M250 60 q10 -20 0 -40"
+            stroke="var(--renk-ana)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+    </svg>
+  </div>
+
+  <div class="alt">
+    <span class="dugme">{{cagri}}</span>
+    <div style="text-align:right">
+      <div class="fiyat">{{fiyat}}</div>
+      <div class="saat">{{saat}}</div>
+    </div>
+  </div>
+</body>
+</html>

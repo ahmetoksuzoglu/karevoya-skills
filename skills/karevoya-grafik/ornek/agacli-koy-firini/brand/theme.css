@@ -1,0 +1,18 @@
+/* tokens.json'dan üretildi; elle değiştirme, tokens.json'u değiştir. */
+:root {
+  --renk-zemin: #F6EBDD;
+  --renk-yazi: #2B1A12;
+  --renk-ana: #A1341B;
+  --renk-vurgu: #E3A72F;
+  --renk-koyu: #3B2418;
+  --renk-acik: #FFFFFF;
+  --font-baslik: Georgia, 'Times New Roman', serif;
+  --font-govde: 'Segoe UI', Arial, sans-serif;
+  --kalinlik-baslik: 700;
+  --kalinlik-govde: 400;
+  --kalinlik-vurgu: 600;
+  --bosluk-kenar: 6.5vmin;
+  --bosluk-aralik: 2.2vmin;
+  --kose-yuvarlak: 999px;
+  --kose-kart: 3vmin;
+}
